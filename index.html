@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maskot 3D</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #e6ecf0;
+      --ink: #17232d;
+      --muted: #51616d;
+      --accent: #0d6b73;
+      --accent-ink: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    main {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      --poster-color: transparent;
+      --progress-bar-color: var(--accent);
+    }
+
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: max(18px, env(safe-area-inset-top)) 22px 0;
+      pointer-events: none;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      max-width: 32ch;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .ar-button {
+      position: absolute;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      padding: 14px 28px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: 800 1rem "Nunito", system-ui, sans-serif;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(13, 107, 115, 0.35);
+    }
+
+    .ar-button:active { transform: translateX(-50%) scale(0.97); }
+
+    .ar-button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .note {
+      position: absolute;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(90%, 420px);
+      margin: 0;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .note[hidden] { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ar-button:active { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <model-viewer
+      id="maskot"
+      src="maskot-3d.glb"
+      alt="Model 3D maskot"
+      camera-controls
+      auto-rotate
+      shadow-intensity="1"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      ar-scale="auto">
+
+      <button slot="ar-button" class="ar-button" type="button">Lihat di ruanganmu</button>
+    </model-viewer>
+
+    <header>
+      <h1>Maskot 3D</h1>
+      <p>Geser untuk memutar, cubit untuk memperbesar.</p>
+    </header>
+
+    <p id="note" class="note" role="status" hidden></p>
+  </main>
+
+  <script>
+    (function () {
+      var viewer = document.getElementById("maskot");
+      var note = document.getElementById("note");
+
+      function showNote(text) {
+        note.textContent = text;
+        note.hidden = false;
+      }
+
+      viewer.addEventListener("load", function () {
+        setTimeout(function () {
+          if (!viewer.canActivateAR) {
+            showNote("Buka halaman ini di HP untuk melihat maskot di ruanganmu.");
+          }
+        }, 800);
+      });
+
+      viewer.addEventListener("error", function () {
+        showNote("Model tidak bisa dimuat. Pastikan maskot-3d.glb ada di folder yang sama dengan index.html.");
+      });
+    })();
+  </script>
+</body>
+</html>
